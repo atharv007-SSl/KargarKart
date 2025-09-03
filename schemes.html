@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes - KarigarKart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --terracotta: #D2691E;
+            --terracotta-light: #CD853F;
+            --deep-blue: #1e3a8a;
+            --deep-blue-light: #1e40af;
+            --beige: #F5F5DC;
+            --beige-light: #FAF0E6;
+            --white: #ffffff;
+            --dark: #2c2c2c;
+            --gray: #666666;
+            --light-gray: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light-gray);
+            padding-top: 80px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--terracotta);
+        }
+
+        /* Underline effect removed */
+        .nav-links a::after {
+            content: none; /* No underline */
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .signup-btn {
+            background: var(--terracotta);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .signup-btn:hover {
+            background: var(--terracotta-light);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--beige-light) 0%, var(--beige) 100%);
+            margin-bottom: 3rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="%23D2691E" opacity="0.1"/><circle cx="80" cy="40" r="1" fill="%23D2691E" opacity="0.1"/><circle cx="40" cy="80" r="1" fill="%23D2691E" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e5e5e5;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--terracotta);
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+        }
+
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .category-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--terracotta);
+            background: transparent;
+            color: var(--terracotta);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        /* Schemes Grid */
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .scheme-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .scheme-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .scheme-header {
+            height: 150px;
+            background: linear-gradient(45deg, var(--terracotta), var(--terracotta-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .scheme-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #16a34a;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .scheme-info {
+            padding: 2rem;
+        }
+
+        .scheme-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .scheme-category {
+            background: var(--beige);
+            color: var(--terracotta);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .scheme-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+        }
+
+        .detail-icon {
+            font-size: 1rem;
+        }
+
+        .scheme-description {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .scheme-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--terracotta-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--deep-blue);
+            border: 2px solid var(--deep-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--deep-blue);
+            color: white;
+        }
+
+        /* Apply Section */
+        .apply-section {
+            background: var(--deep-blue);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .apply-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .apply-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .apply-btn {
+            background: var(--terracotta);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .apply-btn:hover {
+            background: var(--terracotta-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(210, 105, 30, 0.3);
+        }
+
+        /* AI Chatbot */
+        .ai-chatbot {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .chatbot-button {
+            width: 60px;
+            height: 60px;
+            background: var(--terracotta);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(210, 105, 30, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(210, 105, 30, 0.4);
+        }
+
+        .chatbot-label {
+            position: absolute;
+            right: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .chatbot-button:hover + .chatbot-label {
+            opacity: 1;
+        }
+
+        .chatbot-window {
+            display: none;
+            position: fixed;
+            bottom: 4rem;
+            right: 2rem;
+            width: 300px;
+            height: 400px;
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            z-index: 1001;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: var(--terracotta);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .chatbot-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: var(--light-gray);
+        }
+
+        .chatbot-message {
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .bot-message {
+            background: var(--beige);
+            color: var(--dark);
+        }
+
+        .user-message {
+            background: var(--terracotta-light);
+            color: var(--white);
+            text-align: right;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 0.5rem;
+            background: var(--white);
+            border-top: 1px solid var(--gray);
+        }
+
+        .chatbot-input input {
+            flex-grow: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--gray);
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .chatbot-input button {
+            padding: 0.5rem 1rem;
+            background: var(--terracotta);
+            color: var(--white);
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .chatbot-input button:hover {
+            background: var(--terracotta-light);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .auth-buttons {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: auto;
+                max-width: none;
+            }
+
+            .category-filters {
+                justify-content: center;
+            }
+
+            .schemes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scheme-actions {
+                flex-direction: column;
+            }
+
+            .apply-section h2 {
+                font-size: 2rem;
+            }
+
+            .chatbot-label {
+                display: none;
+            }
+
+            .chatbot-window {
+                width: 90%;
+                right: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://i.postimg.cc/90pfB7LS/Untitled-design-3.png" alt="KarigarKart Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="karigars.html">Meet Karigars</a></li>
+                <li><a href="schemes.html" class="active">Govt Schemes</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="signup.html" class="signup-btn">Sign Up</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-header-content">
+                <h1>Government Schemes for Artisans</h1>
+                <p>Explore government initiatives designed to empower artisans with financial support, training, and market access.</p>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search schemes by name or category...">
+                </div>
+                <div class="category-filters">
+                    <button class="category-btn active" data-category="all">All Schemes</button>
+                    <button class="category-btn" data-category="financial">Financial Support</button>
+                    <button class="category-btn" data-category="training">Skill Development</button>
+                    <button class="category-btn" data-category="market">Market Access</button>
+                    <button class="category-btn" data-category="infrastructure">Infrastructure</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schemes Grid -->
+        <div id="schemesContainer" class="schemes-grid">
+            <!-- Scheme cards will be dynamically generated -->
+        </div>
+
+        <!-- Apply Section -->
+        <div class="apply-section">
+            <h2>Empower Your Craft</h2>
+            <p>Join KarigarKart to access these schemes and take your artisanship to new heights with government support.</p>
+            <a href="signup.html" class="apply-btn">Apply Now</a>
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div class="ai-chatbot">
+        <button class="chatbot-button">🤖</button>
+        <div class="chatbot-label">Karigar Sathi</div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">Karigar Sathi</div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-message bot-message">Namaste! I am Karigar Sathi, your AI assistant. How can I help you today?</div>
+                <div class="chatbot-message bot-message">Choose an option or type your message:</div>
+                <div class="chatbot-message bot-message" style="cursor: pointer;" onclick="handleChatOption('schemes')">📋 Explore Schemes</div>
+                <div class="chatbot-message bot-message" style="cursor: pointer;" onclick="handleChatOption('shop')">🛒 Explore Products</div>
+                <div class="chatbot-message bot-message" style="cursor: pointer;" onclick="handleChatOption('ask')">❓ Ask a Question</div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample scheme data
+        const schemes = [
+            {
+                id: 1,
+                name: "National Handicraft Development Programme",
+                category: "market",
+                categoryName: "Market Access",
+                description: "Provides artisans with market linkages, e-commerce platforms, and participation in national and international trade fairs to promote their products.",
+                eligibility: "Registered artisans and handicraft organizations.",
+                benefits: "Market exposure, financial assistance for exhibitions, e-commerce support.",
+                emoji: "🏪",
+                launchedYear: 2015,
+                link: "https://handicrafts.nic.in/"
+            },
+            {
+                id: 2,
+                name: "Pradhan Mantri Mudra Yojana (PMMY)",
+                category: "financial",
+                categoryName: "Financial Support",
+                description: "Offers microfinance loans up to ₹10 lakh to artisans and small entrepreneurs for business expansion and working capital.",
+                eligibility: "Individuals, micro-enterprises, and artisans involved in non-farm income-generating activities.",
+                benefits: "Collateral-free loans, flexible repayment terms.",
+                emoji: "💰",
+                launchedYear: 2015,
+                link: "https://www.mudra.org.in/"
+            },
+            {
+                id: 3,
+                name: "Skill India - Handicrafts Training",
+                category: "training",
+                categoryName: "Skill Development",
+                description: "Provides skill development and upgradation training to artisans to enhance their craftsmanship and adopt modern techniques.",
+                eligibility: "Artisans above 18 years, registered with local authorities.",
+                benefits: "Free training, stipend during training, certification.",
+                emoji: "🎓",
+                launchedYear: 2015,
+                link: "https://www.skillindia.gov.in/"
+            },
+            {
+                id: 4,
+                name: "Handicrafts Mega Cluster Scheme",
+                category: "infrastructure",
+                categoryName: "Infrastructure",
+                description: "Develops integrated facilities like raw material banks, design studios, and testing labs to support artisan clusters.",
+                eligibility: "Artisan clusters with significant handicraft activity.",
+                benefits: "Access to modern facilities, improved productivity.",
+                emoji: "🏭",
+                launchedYear: 2017,
+                link: "https://handicrafts.nic.in/"
+            },
+            {
+                id: 5,
+                name: "Ambedkar Hastshilp Vikas Yojana",
+                category: "market",
+                categoryName: "Market Access",
+                description: "Aims to promote handicrafts through design innovation, market linkages, and artisan welfare programs.",
+                eligibility: "Registered artisans and handicraft cooperatives.",
+                benefits: "Design support, marketing assistance, welfare benefits.",
+                emoji: "🎨",
+                launchedYear: 2016,
+                link: "https://handicrafts.nic.in/"
+            },
+            {
+                id: 6,
+                name: "Artisan Credit Card Scheme",
+                category: "financial",
+                categoryName: "Financial Support",
+                description: "Provides credit facilities to artisans for purchasing raw materials and scaling their businesses.",
+                eligibility: "Artisans registered with Development Commissioner (Handicrafts).",
+                benefits: "Low-interest credit, flexible repayment options.",
+                emoji: "💳",
+                launchedYear: 2010,
+                link: "https://handicrafts.nic.in/"
+            },
+            {
+                id: 7,
+                name: "Pension Scheme for Artisans",
+                category: "financial",
+                categoryName: "Financial Support",
+                description: "Offers pension benefits to artisans above 60 years to ensure financial security in their later years.",
+                eligibility: "Artisans aged 60+ with minimum 10 years of handicraft work.",
+                benefits: "Monthly pension, social security.",
+                emoji: "👴",
+                launchedYear: 2018,
+                link: "https://handicrafts.nic.in/"
+            },
+            {
+                id: 8,
+                name: "Design and Technology Upgradation Scheme",
+                category: "training",
+                categoryName: "Skill Development",
+                description: "Supports artisans in adopting modern design and technology to improve product quality and market competitiveness.",
+                eligibility: "Registered artisans and handicraft organizations.",
+                benefits: "Design workshops, technology grants, skill certification.",
+                emoji: "🛠️",
+                launchedYear: 2016,
+                link: "https://handicrafts.nic.in/"
+            }
+        ];
+
+        let filteredSchemes = [...schemes];
+        let currentCategory = 'all';
+        let searchTerm = '';
+
+        // DOM Elements
+        const schemesContainer = document.getElementById('schemesContainer');
+        const searchInput = document.getElementById('searchInput');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        // Initialize
+        renderSchemes();
+
+        // Event Listeners
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value.toLowerCase();
+            filterSchemes();
+        });
+
+        categoryButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                categoryButtons.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentCategory = e.target.dataset.category;
+                filterSchemes();
+            });
+        });
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Filter schemes
+        function filterSchemes() {
+            filteredSchemes = schemes.filter(scheme => {
+                const matchesCategory = currentCategory === 'all' || scheme.category === currentCategory;
+                const matchesSearch = scheme.name.toLowerCase().includes(searchTerm) ||
+                                    scheme.categoryName.toLowerCase().includes(searchTerm) ||
+                                    scheme.description.toLowerCase().includes(searchTerm);
+                
+                return matchesCategory && matchesSearch;
+            });
+            
+            renderSchemes();
+        }
+
+        // Render schemes
+        function renderSchemes() {
+            schemesContainer.innerHTML = filteredSchemes.map(scheme => {
+                return `
+                    <div class="scheme-card">
+                        <div class="scheme-header">
+                            ${scheme.emoji}
+                            <div class="scheme-badge">Active</div>
+                        </div>
+                        <div class="scheme-info">
+                            <h3 class="scheme-name">${scheme.name}</h3>
+                            <div class="scheme-category">${scheme.categoryName}</div>
+                            
+                            <div class="scheme-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">📅</span>
+                                    <span>Launched: ${scheme.launchedYear}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">✅</span>
+                                    <span>Eligibility: ${scheme.eligibility}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">🎯</span>
+                                    <span>Benefits: ${scheme.benefits}</span>
+                                </div>
+                            </div>
+                            
+                            <p class="scheme-description">${scheme.description}</p>
+                            
+                            <div class="scheme-actions">
+                                <a href="${scheme.link}" target="_blank" class="btn btn-primary">Learn More</a>
+                                <button class="btn btn-secondary" onclick="applyScheme(${scheme.id})">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Action functions
+        function applyScheme(id) {
+            const scheme = schemes.find(s => s.id === id);
+            alert(`Applying for ${scheme.name}\n\nEligibility: ${scheme.eligibility}\nBenefits: ${scheme.benefits}\n\nThis would redirect to the application portal or form.`);
+        }
+
+        // Chatbot functionality
+        const chatbotButton = document.querySelector('.chatbot-button');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+
+        chatbotButton.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+        });
+
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('chatbot-message');
+            messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+            messageDiv.textContent = message;
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function handleChatOption(option) {
+            switch (option) {
+                case 'schemes':
+                    addMessage('You’re already on the Govt Schemes page! Browse the schemes below.');
+                    break;
+                case 'shop':
+                    addMessage('Redirecting you to the Shop page...');
+                    window.location.href = 'shop.html';
+                    break;
+                case 'ask':
+                    addMessage('Sure, please type your question below!');
+                    break;
+            }
+        }
+
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                chatbotInput.value = '';
+
+                setTimeout(() => {
+                    let response = 'Thank you for your message! I’m a basic bot right now, but I’ll try to help. What did you ask?';
+                    if (message.toLowerCase().includes('scheme')) {
+                        response = 'You’re on the Govt Schemes page! Check out the schemes below.';
+                    } else if (message.toLowerCase().includes('product')) {
+                        response = 'Redirecting you to the Shop page...';
+                        setTimeout(() => window.location.href = 'shop.html', 1000);
+                    } else if (message.toLowerCase().includes('help')) {
+                        response = 'For more support, visit our Contact page. Redirecting...';
+                        setTimeout(() => window.location.href = 'contact.html', 1000);
+                    }
+                    addMessage(response);
+                }, 500);
+            }
+        }
+
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>

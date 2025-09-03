@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - KarigarKart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --terracotta: #D2691E;
+            --terracotta-light: #CD853F;
+            --deep-blue: #1e3a8a;
+            --deep-blue-light: #1e40af;
+            --beige: #F5F5DC;
+            --beige-light: #FAF0E6;
+            --white: #ffffff;
+            --dark: #2c2c2c;
+            --gray: #666666;
+            --light-gray: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light-gray);
+            padding-top: 80px;
+        }
+
+        /* Navigation (same as index.html) */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--terracotta);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .login-btn {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .login-btn:hover {
+            color: var(--terracotta);
+        }
+
+        .signup-btn {
+            background: var(--terracotta);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .signup-btn:hover {
+            background: var(--terracotta-light);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 3rem 0;
+            background: white;
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h3 {
+            color: var(--deep-blue);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-section {
+            margin-bottom: 2rem;
+        }
+
+        .filter-section label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e5e5e5;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--terracotta);
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .category-list button {
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-list button:hover {
+            background: var(--beige-light);
+        }
+
+        .category-list button.active {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        .price-filters {
+            list-style: none;
+        }
+
+        .price-filters li {
+            margin-bottom: 0.5rem;
+        }
+
+        .price-filters button {
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .price-filters button:hover {
+            background: var(--beige-light);
+        }
+
+        .price-filters button.active {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            min-height: 100vh;
+        }
+
+        .toolbar {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .results-count {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .toolbar-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sort-select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e5e5e5;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--terracotta);
+        }
+
+        .view-toggle {
+            display: flex;
+            border: 2px solid #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .view-toggle button {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-toggle button.active {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .products-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--beige), var(--beige-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--terracotta);
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--terracotta);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .product-badge.out-of-stock {
+            background: #dc2626;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-btn:hover {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info h3 {
+            color: var(--deep-blue);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        .rating-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .product-artisan {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-pricing {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .current-price {
+            color: var(--terracotta);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .original-price {
+            color: var(--gray);
+            text-decoration: line-through;
+            font-size: 1rem;
+        }
+
+        .discount {
+            background: #dcfce7;
+            color: #16a34a;
+            padding: 0.25rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: var(--terracotta);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            background: var(--terracotta-light);
+            transform: translateY(-2px);
+        }
+
+        .add-to-cart:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* List View Styles */
+        .product-card.list-view {
+            display: flex;
+            align-items: center;
+        }
+
+        .product-card.list-view .product-image {
+            width: 200px;
+            height: 150px;
+            flex-shrink: 0;
+        }
+
+        .product-card.list-view .product-info {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-card.list-view .product-details {
+            flex: 1;
+        }
+
+        .product-card.list-view .product-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+            gap: 1rem;
+        }
+
+        /* AI Chatbot */
+        .ai-chatbot {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .chatbot-button {
+            width: 60px;
+            height: 60px;
+            background: var(--terracotta);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(210, 105, 30, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(210, 105, 30, 0.4);
+        }
+
+        .chatbot-label {
+            position: absolute;
+            right: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .chatbot-button:hover + .chatbot-label {
+            opacity: 1;
+        }
+
+        .chatbot-window {
+            display: none;
+            position: fixed;
+            bottom: 4rem;
+            right: 2rem;
+            width: 300px;
+            height: 400px;
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            z-index: 1001;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: var(--terracotta);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .chatbot-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: var(--light-gray);
+        }
+
+        .chatbot-message {
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .bot-message {
+            background: var(--beige);
+            color: var(--dark);
+        }
+
+        .user-message {
+            background: var(--terracotta-light);
+            color: var(--white);
+            text-align: right;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 0.5rem;
+            background: var(--white);
+            border-top: 1px solid var(--gray);
+        }
+
+        .chatbot-input input {
+            flex-grow: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--gray);
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .chatbot-input button {
+            padding: 0.5rem 1rem;
+            background: var(--terracotta);
+            color: var(--white);
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .chatbot-input button:hover {
+            background: var(--terracotta-light);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .shop-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .auth-buttons {
+                display: none;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .toolbar-controls {
+                justify-content: space-between;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .product-card.list-view {
+                flex-direction: column;
+            }
+
+            .product-card.list-view .product-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .product-card.list-view .product-info {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .product-card.list-view .product-actions {
+                align-items: stretch;
+            }
+
+            .chatbot-label {
+                display: none;
+            }
+
+            .chatbot-window {
+                width: 90%;
+                right: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://i.postimg.cc/90pfB7LS/Untitled-design-3.png" alt="KarigarKart Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="karigars.html">Meet Karigars</a></li>
+                <li><a href="schemes.html">Govt Schemes</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="login-btn">👤 Login</a>
+                <a href="signup.html" class="signup-btn">Sign Up</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Handcrafted Products</h1>
+            <p>Discover authentic treasures from India's master artisans</p>
+        </div>
+
+        <div class="shop-layout">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h3>🔍 Filters</h3>
+
+                <!-- Search -->
+                <div class="filter-section">
+                    <label>Search</label>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search products or artisans...">
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <div class="filter-section">
+                    <label>Categories</label>
+                    <ul class="category-list">
+                        <li><button class="category-btn active" data-category="all">All Products <span>(156)</span></button></li>
+                        <li><button class="category-btn" data-category="pottery">Pottery & Ceramics <span>(45)</span></button></li>
+                        <li><button class="category-btn" data-category="textiles">Textiles & Fabrics <span>(38)</span></button></li>
+                        <li><button class="category-btn" data-category="metalcraft">Metal Craft <span>(29)</span></button></li>
+                        <li><button class="category-btn" data-category="woodwork">Wood Work <span>(22)</span></button></li>
+                        <li><button class="category-btn" data-category="jewelry">Jewelry <span>(22)</span></button></li>
+                    </ul>
+                </div>
+
+                <!-- Price Range -->
+                <div class="filter-section">
+                    <label>Price Range</label>
+                    <ul class="price-filters">
+                        <li><button class="price-btn active" data-price="all">All Prices</button></li>
+                        <li><button class="price-btn" data-price="under-1000">Under ₹1,000</button></li>
+                        <li><button class="price-btn" data-price="1000-5000">₹1,000 - ₹5,000</button></li>
+                        <li><button class="price-btn" data-price="above-5000">Above ₹5,000</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Toolbar -->
+                <div class="toolbar">
+                    <div class="results-count">
+                        Showing <span id="resultCount">12</span> of 156 products
+                    </div>
+                    <div class="toolbar-controls">
+                        <select class="sort-select">
+                            <option>Sort by: Featured</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Rating: High to Low</option>
+                            <option>Newest First</option>
+                        </select>
+                        <div class="view-toggle">
+                            <button id="gridView" class="active">📱</button>
+                            <button id="listView">📋</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div id="productsContainer" class="products-grid">
+                    <!-- Product cards will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div class="ai-chatbot">
+        <button class="chatbot-button">🤖</button>
+        <div class="chatbot-label">Karigar Sathi</div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">Karigar Sathi</div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-message bot-message">Namaste! I am Karigar Sathi, your AI assistant. How can I help you today?</div>
+                <div class="chatbot-message bot-message">Choose an option or type your message:</div>
+                <div class="chatbot-message bot-message" style="cursor: pointer;" onclick="handleChatOption('explore')">🌟 Explore Products</div>
+                <div class="chatbot-message bot-message" style="cursor: pointer;" onclick="handleChatOption('meet')">👨‍🎨 Meet Artisans</div>
+                <div class="chatbot-message bot-message" style="cursor: pointer;" onclick="handleChatOption('ask')">❓ Ask a Question</div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                name: 'Khurja Blue Pottery Dinner Set',
+                price: 2499,
+                originalPrice: 3499,
+                image: '🏺',
+                category: 'pottery',
+                rating: 4.8,
+                reviews: 124,
+                artisan: 'Ramesh Kumar',
+                location: 'Khurja, UP',
+                inStock: true,
+                featured: true
+            },
+            {
+                id: 2,
+                name: 'Banarasi Silk Saree - Royal Blue',
+                price: 12999,
+                originalPrice: 15999,
+                image: '🧶',
+                category: 'textiles',
+                rating: 4.9,
+                reviews: 89,
+                artisan: 'Meera Devi',
+                location: 'Varanasi, UP',
+                inStock: true,
+                featured: true
+            },
+            {
+                id: 3,
+                name: 'Brass Decorative Vase - Floral',
+                price: 3799,
+                originalPrice: 4599,
+                image: '⚱️',
+                category: 'metalcraft',
+                rating: 4.7,
+                reviews: 67,
+                artisan: 'Arjun Singh',
+                location: 'Moradabad, UP',
+                inStock: true,
+                featured: false
+            },
+            {
+                id: 4,
+                name: 'Handcarved Wooden Elephant',
+                price: 5499,
+                originalPrice: 6999,
+                image: '🎨',
+                category: 'woodwork',
+                rating: 4.6,
+                reviews: 43,
+                artisan: 'Lakshmi Prasad',
+                location: 'Saharanpur, UP',
+                inStock: true,
+                featured: false
+            },
+            {
+                id: 5,
+                name: 'Silver Oxidized Jewelry Set',
+                price: 4299,
+                originalPrice: 5299,
+                image: '💍',
+                category: 'jewelry',
+                rating: 4.8,
+                reviews: 156,
+                artisan: 'Kavita Sharma',
+                location: 'Jaipur, RJ',
+                inStock: false,
+                featured: true
+            },
+            {
+                id: 6,
+                name: 'Handmade Clay Diyas (Set of 12)',
+                price: 899,
+                originalPrice: 1199,
+                image: '🪔',
+                category: 'pottery',
+                rating: 4.5,
+                reviews: 234,
+                artisan: 'Gopal Das',
+                location: 'Khurja, UP',
+                inStock: true,
+                featured: false
+            },
+            {
+                id: 7,
+                name: 'Kashmiri Pashmina Shawl',
+                price: 8999,
+                originalPrice: 11999,
+                image: '🧣',
+                category: 'textiles',
+                rating: 4.9,
+                reviews: 78,
+                artisan: 'Abdul Rahman',
+                location: 'Kashmir',
+                inStock: true,
+                featured: true
+            },
+            {
+                id: 8,
+                name: 'Copper Water Bottle - Hammered',
+                price: 1299,
+                originalPrice: 1799,
+                image: '🍶',
+                category: 'metalcraft',
+                rating: 4.4,
+                reviews: 189,
+                artisan: 'Ravi Kumar',
+                location: 'Moradabad, UP',
+                inStock: true,
+                featured: false
+            },
+            {
+                id: 9,
+                name: 'Sandalwood Carved Box',
+                price: 3299,
+                originalPrice: 4199,
+                image: '📦',
+                category: 'woodwork',
+                rating: 4.7,
+                reviews: 56,
+                artisan: 'Suresh Babu',
+                location: 'Mysore, KA',
+                inStock: true,
+                featured: false
+            },
+            {
+                id: 10,
+                name: 'Kundan Earrings - Traditional',
+                price: 2799,
+                originalPrice: 3499,
+                image: '👂',
+                category: 'jewelry',
+                rating: 4.6,
+                reviews: 92,
+                artisan: 'Sunita Devi',
+                location: 'Jaipur, RJ',
+                inStock: true,
+                featured: false
+            },
+            {
+                id: 11,
+                name: 'Madhubani Painting - Peacock',
+                price: 1899,
+                originalPrice: 2499,
+                image: '🎨',
+                category: 'textiles',
+                rating: 4.8,
+                reviews: 67,
+                artisan: 'Sita Devi',
+                location: 'Bihar',
+                inStock: true,
+                featured: false
+            },
+            {
+                id: 12,
+                name: 'Brass Ganesha Statue',
+                price: 4599,
+                originalPrice: 5999,
+                image: '🕉️',
+                category: 'metalcraft',
+                rating: 4.9,
+                reviews: 134,
+                artisan: 'Mohan Lal',
+                location: 'Moradabad, UP',
+                inStock: true,
+                featured: true
+            }
+        ];
+
+        let filteredProducts = [...products];
+        let currentView = 'grid';
+        let currentCategory = 'all';
+        let currentPriceRange = 'all';
+        let searchTerm = '';
+
+        // DOM Elements
+        const productsContainer = document.getElementById('productsContainer');
+        const resultCount = document.getElementById('resultCount');
+        const searchInput = document.getElementById('searchInput');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const priceButtons = document.querySelectorAll('.price-btn');
+        const gridViewBtn = document.getElementById('gridView');
+        const listViewBtn = document.getElementById('listView');
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        // Initialize
+        renderProducts();
+
+        // Event Listeners
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value.toLowerCase();
+            filterProducts();
+        });
+
+        categoryButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                categoryButtons.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentCategory = e.target.dataset.category;
+                filterProducts();
+            });
+        });
+
+        priceButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                priceButtons.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentPriceRange = e.target.dataset.price;
+                filterProducts();
+            });
+        });
+
+        gridViewBtn.addEventListener('click', () => {
+            currentView = 'grid';
+            gridViewBtn.classList.add('active');
+            listViewBtn.classList.remove('active');
+            renderProducts();
+        });
+
+        listViewBtn.addEventListener('click', () => {
+            currentView = 'list';
+            listViewBtn.classList.add('active');
+            gridViewBtn.classList.remove('active');
+            renderProducts();
+        });
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Filter products
+        function filterProducts() {
+            filteredProducts = products.filter(product => {
+                const matchesCategory = currentCategory === 'all' || product.category === currentCategory;
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) ||
+                                    product.artisan.toLowerCase().includes(searchTerm);
+                const matchesPrice = currentPriceRange === 'all' ||
+                                   (currentPriceRange === 'under-1000' && product.price < 1000) ||
+                                   (currentPriceRange === '1000-5000' && product.price >= 1000 && product.price <= 5000) ||
+                                   (currentPriceRange === 'above-5000' && product.price > 5000);
+                
+                return matchesCategory && matchesSearch && matchesPrice;
+            });
+            
+            renderProducts();
+        }
+
+        // Render products
+        function renderProducts() {
+            resultCount.textContent = filteredProducts.length;
+            
+            if (currentView === 'grid') {
+                productsContainer.className = 'products-grid';
+            } else {
+                productsContainer.className = 'products-list';
+            }
+
+            productsContainer.innerHTML = filteredProducts.map(product => {
+                const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+                const stars = '★'.repeat(Math.floor(product.rating)) + '☆'.repeat(5 - Math.floor(product.rating));
+                
+                return `
+                    <div class="product-card ${currentView === 'list' ? 'list-view' : ''}">
+                        <div class="product-image">
+                            ${product.image}
+                            ${product.featured ? '<div class="product-badge">Featured</div>' : ''}
+                            ${!product.inStock ? '<div class="product-badge out-of-stock">Out of Stock</div>' : ''}
+                            <button class="wishlist-btn">♡</button>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-details">
+                                <div class="product-header">
+                                    <h3>${product.name}</h3>
+                                </div>
+                                <div class="product-rating">
+                                    <span class="stars">${stars}</span>
+                                    <span class="rating-text">${product.rating} (${product.reviews} reviews)</span>
+                                </div>
+                                <div class="product-artisan">
+                                    By ${product.artisan} • ${product.location}
+                                </div>
+                                <div class="product-pricing">
+                                    <span class="current-price">₹${product.price.toLocaleString()}</span>
+                                    <span class="original-price">₹${product.originalPrice.toLocaleString()}</span>
+                                    <span class="discount">${discount}% OFF</span>
+                                </div>
+                            </div>
+                            <div class="product-actions">
+                                <button class="add-to-cart" ${!product.inStock ? 'disabled' : ''}>
+                                    ${product.inStock ? 'Add to Cart' : 'Out of Stock'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Add click events to wishlist buttons
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    btn.innerHTML = btn.innerHTML === '♡' ? '♥' : '♡';
+                    btn.style.color = btn.innerHTML === '♥' ? '#D2691E' : '';
+                });
+            });
+
+            // Add click events to add to cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (!btn.disabled) {
+                        btn.textContent = 'Added!';
+                        btn.style.background = '#16a34a';
+                        setTimeout(() => {
+                            btn.textContent = 'Add to Cart';
+                            btn.style.background = '';
+                        }, 2000);
+                    }
+                });
+            });
+        }
+
+        // Chatbot functionality
+        const chatbotButton = document.querySelector('.chatbot-button');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+
+        chatbotButton.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+        });
+
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('chatbot-message');
+            messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+            messageDiv.textContent = message;
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function handleChatOption(option) {
+            switch (option) {
+                case 'explore':
+                    addMessage('You’re already on the Shop page! Browse our products.');
+                    break;
+                case 'meet':
+                    addMessage('Redirecting you to meet artisans...');
+                    window.location.href = 'karigars.html';
+                    break;
+                case 'ask':
+                    addMessage('Sure, please type your question below!');
+                    break;
+            }
+        }
+
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                chatbotInput.value = '';
+
+                setTimeout(() => {
+                    let response = 'Thank you for your message! I’m a basic bot right now, but I’ll try to help. What did you ask?';
+                    if (message.toLowerCase().includes('product')) {
+                        response = 'You’re on the Shop page! Check out our products below.';
+                    } else if (message.toLowerCase().includes('artisan')) {
+                        response = 'Redirecting you to meet artisans...';
+                        setTimeout(() => window.location.href = 'karigars.html', 1000);
+                    } else if (message.toLowerCase().includes('help')) {
+                        response = 'For more support, visit our Contact page. Redirecting...';
+                        setTimeout(() => window.location.href = 'contact.html', 1000);
+                    }
+                    addMessage(response);
+                }, 500);
+            }
+        }
+
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html> 

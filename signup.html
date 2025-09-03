@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - KarigarKart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --terracotta: #D2691E;
+            --terracotta-light: #CD853F;
+            --deep-blue: #1e3a8a;
+            --beige: #F5F5DC;
+            --beige-light: #FAF0E6;
+            --white: #ffffff;
+            --dark: #2c2c2c;
+            --gray: #666666;
+            --light-gray: #f8f9fa;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Arial', sans-serif;
+            line-height: 1.5;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--beige-light) 0%, var(--beige) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 1.5rem;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="%23D2691E" opacity="0.1"/><circle cx="80" cy="40" r="1" fill="%23D2691E" opacity="0.1"/><circle cx="40" cy="80" r="1" fill="%23D2691E" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            opacity: 0.15;
+        }
+
+        .signup-container {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            z-index: 1;
+        }
+
+        .signup-left {
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-light) 100%);
+            color: var(--white);
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .signup-left::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="craft" width="50" height="50" patternUnits="userSpaceOnUse"><text x="25" y="25" text-anchor="middle" dominant-baseline="middle" font-size="20" fill="white" opacity="0.1">🏺</text></pattern></defs><rect width="100" height="100" fill="url(%23craft)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .signup-left-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            letter-spacing: 0.3px;
+        }
+
+        .welcome-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .welcome-desc {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            line-height: 1.6;
+            max-width: 280px;
+        }
+
+        .signup-right {
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .signup-header h2 {
+            color: var(--deep-blue);
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .signup-header p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .user-type-toggle {
+            display: flex;
+            background: var(--light-gray);
+            border-radius: 20px;
+            padding: 0.25rem;
+            margin-bottom: 2rem;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .user-type-btn {
+            flex: 1;
+            padding: 0.7rem;
+            border: none;
+            background: transparent;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .user-type-btn.active {
+            background: var(--terracotta);
+            color: var(--white);
+            box-shadow: 0 2px 6px rgba(210, 105, 30, 0.15);
+        }
+
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 300px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            align-items: center; /* Align items vertically */
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem; /* Reduced gap for tighter alignment */
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.85rem;
+            letter-spacing: 0.1px;
+            text-align: left; /* Ensure labels align left */
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.9rem 1.1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+            font-family: inherit;
+            width: 100%; /* Ensure full width within grid */
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--terracotta);
+            box-shadow: 0 0 5px rgba(210, 105, 30, 0.1);
+            background: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .karigar-fields {
+            display: none;
+        }
+
+        .karigar-fields.active {
+            display: contents;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .terms-checkbox input[type="checkbox"] {
+            width: auto;
+            accent-color: var(--terracotta);
+            margin-top: 0.2rem;
+            cursor: pointer;
+        }
+
+        .terms-checkbox a {
+            color: var(--terracotta);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .terms-checkbox a:hover {
+            color: var(--terracotta-light);
+        }
+
+        .signup-btn {
+            background: var(--terracotta);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .signup-btn:hover {
+            background: var(--terracotta-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(210, 105, 30, 0.2);
+        }
+
+        .signup-btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+            color: var(--gray);
+            width: 100%;
+            max-width: 300px;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #d1d5db;
+        }
+
+        .divider span {
+            background: var(--white);
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .social-signup {
+            display: flex;
+            gap: 0.75rem;
+            width: 100%;
+            max-width: 300px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #d1d5db;
+            background: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .social-btn:hover {
+            border-color: var(--terracotta);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(210, 105, 30, 0.1);
+        }
+
+        .social-btn img {
+            height: 18px;
+            width: auto;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray);
+            font-size: 0.85rem;
+            width: 100%;
+            max-width: 300px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .login-link a {
+            color: var(--terracotta);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: var(--terracotta-light);
+        }
+
+        .back-home {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            color: var(--terracotta);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+            z-index: 2;
+            font-size: 0.85rem;
+        }
+
+        .back-home:hover {
+            color: var(--terracotta-light);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .signup-container {
+                grid-template-columns: 1fr;
+                max-width: 360px;
+            }
+
+            .signup-left {
+                padding: 2.5rem 2rem;
+            }
+
+            .signup-right {
+                padding: 2.5rem 2rem;
+            }
+
+            .logo img {
+                height: 50px;
+            }
+
+            .welcome-text {
+                font-size: 1.5rem;
+            }
+
+            .welcome-desc {
+                font-size: 0.9rem;
+            }
+
+            .signup-header h2 {
+                font-size: 1.7rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .social-signup {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .user-type-toggle, .signup-form, .signup-btn, .divider, .login-link, .social-signup {
+                max-width: 100%;
+            }
+        }
+
+        /* Animation for form elements */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home">← Back to Home</a>
+
+    <div class="signup-container">
+        <div class="signup-left">
+            <div class="signup-left-content">
+                <div class="logo">
+                    <img src="https://i.postimg.cc/90pfB7LS/Untitled-design-3.png" alt="KarigarKart Logo">
+                </div>
+                <div class="tagline">Har Karigar ka Apna Bazaar</div>
+                <div class="welcome-text">Join Our Community!</div>
+                <div class="welcome-desc">
+                    Sign up as a customer or karigar to connect with India’s artisan marketplace.
+                </div>
+            </div>
+        </div>
+
+        <div class="signup-right">
+            <div class="signup-header">
+                <h2 id="signupTitle">Create Account</h2>
+                <p id="signupDesc">Join thousands of customers and artisans</p>
+            </div>
+
+            <div class="user-type-toggle">
+                <button class="user-type-btn active" data-type="customer">Customer</button>
+                <button class="user-type-btn" data-type="karigar">Karigar</button>
+            </div>
+
+            <form class="signup-form" id="signupForm">
+                <!-- Basic Information -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required placeholder="First name">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required placeholder="Last name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Your email">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="Your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required placeholder="Create password">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm password">
+                </div>
+
+                <!-- Karigar-specific fields -->
+                <div class="karigar-fields" id="karigarFields">
+                    <div class="form-group">
+                        <label for="specialty">Craft Specialty</label>
+                        <select id="specialty" name="specialty">
+                            <option value="">Select specialty</option>
+                            <option value="pottery">Pottery & Ceramics</option>
+                            <option value="textiles">Textiles & Weaving</option>
+                            <option value="metalcraft">Metal Craft</option>
+                            <option value="woodwork">Wood Work</option>
+                            <option value="jewelry">Jewelry Making</option>
+                            <option value="painting">Traditional Painting</option>
+                            <option value="sculpture">Sculpture</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="experience">Years of Experience</label>
+                            <input type="number" id="experience" name="experience" min="0" placeholder="Years">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" placeholder="City, State">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">About Your Craft</label>
+                        <textarea id="description" name="description" placeholder="Describe your craft..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="portfolio">Portfolio/Website (Optional)</label>
+                        <input type="url" id="portfolio" name="portfolio" placeholder="https://your-portfolio.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="terms-checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        I agree to the <a href="#" onclick="showTerms()">Terms</a> and <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="signup-btn">Create Account</button>
+            </form>
+
+            <div class="divider">
+                <span>or sign up with</span>
+            </div>
+
+            <div class="social-signup">
+                <button class="social-btn" onclick="socialSignup('google')">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google Logo">
+                    Google
+                </button>
+                <button class="social-btn" onclick="socialSignup('apple')">
+                    <img src="https://www.apple.com/ac/structured-data/images/knowledge_graph_logo.png" alt="Apple Logo" style="height: 16px;">
+                    Apple
+                </button>
+            </div>
+
+            <div class="login-link">
+                Already have an account? <a href="login.html">Sign in</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User type toggle
+        const userTypeButtons = document.querySelectorAll('.user-type-btn');
+        const karigarFields = document.getElementById('karigarFields');
+        let currentUserType = 'customer';
+
+        userTypeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                userTypeButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentUserType = btn.dataset.type;
+
+                if (currentUserType === 'karigar') {
+                    karigarFields.classList.add('active');
+                    document.getElementById('specialty').required = true;
+                    document.getElementById('experience').required = true;
+                    document.getElementById('location').required = true;
+                    document.getElementById('description').required = true;
+                } else {
+                    karigarFields.classList.remove('active');
+                    document.getElementById('specialty').required = false;
+                    document.getElementById('experience').required = false;
+                    document.getElementById('location').required = false;
+                    document.getElementById('description').required = false;
+                }
+
+                updateFormForUserType();
+            });
+        });
+
+        function updateFormForUserType() {
+            const signupHeader = document.getElementById('signupTitle');
+            const signupDesc = document.getElementById('signupDesc');
+
+            if (currentUserType === 'karigar') {
+                signupHeader.textContent = 'Join as Karigar';
+                signupDesc.textContent = 'Showcase your craft to customers across India';
+            } else {
+                signupHeader.textContent = 'Create Account';
+                signupDesc.textContent = 'Join thousands of customers and artisans';
+            }
+        }
+
+        // Form validation
+        function validateForm() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return false;
+            }
+
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters long!');
+                return false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address!');
+                return false;
+            }
+
+            const phoneRegex = /^\+?\d{10,15}$/;
+            if (!phoneRegex.test(phone)) {
+                alert('Please enter a valid phone number (10-15 digits)!');
+                return false;
+            }
+
+            return true;
+        }
+
+        // Form submission
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+
+            const signupBtn = document.querySelector('.signup-btn');
+            signupBtn.textContent = 'Creating Account...';
+            signupBtn.disabled = true;
+
+            setTimeout(() => {
+                let message = `Account created successfully!\n\nWelcome, ${data.firstName}!\n\nUser Type: ${currentUserType}\nEmail: ${data.email}`;
+
+                if (currentUserType === 'karigar') {
+                    message += `\nSpecialty: ${data.specialty}\nExperience: ${data.experience} years\nLocation: ${data.location}`;
+                    message += '\n\nYour karigar profile is under review. You’ll receive an email soon.';
+                } else {
+                    message += '\n\nSign in to start exploring!';
+                }
+
+                alert(message);
+
+                signupBtn.textContent = 'Create Account';
+                signupBtn.disabled = false;
+                window.location.href = 'login.html';
+            }, 2000);
+        });
+
+        // Social signup
+        function socialSignup(provider) {
+            alert(`Sign up with ${provider} would be implemented here.\n\nRedirecting to ${provider}'s authentication flow...`);
+        }
+
+        // Terms and Privacy
+        function showTerms() {
+            alert('Terms of Service\n\n1. Platform Use\n2. User Responsibilities\n3. Payments\n4. Intellectual Property\n5. Liability\n\n[Full terms in a modal or page]');
+        }
+
+        function showPrivacy() {
+            alert('Privacy Policy\n\n1. Data Collection\n2. Data Use\n3. Security\n4. Cookies\n5. Contact\n\n[Full policy in a modal or page]');
+        }
+    </script>
+</body>
+</html>

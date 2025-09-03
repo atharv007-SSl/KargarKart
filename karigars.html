@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the Karigars - KarigarKart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --terracotta: #D2691E;
+            --terracotta-light: #CD853F;
+            --deep-blue: #1e3a8a;
+            --deep-blue-light: #1e40af;
+            --beige: #F5F5DC;
+            --beige-light: #FAF0E6;
+            --white: #ffffff;
+            --dark: #2c2c2c;
+            --gray: #666666;
+            --light-gray: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light-gray);
+            padding-top: 80px;
+        }
+
+        /* Navigation (same as other pages) */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--terracotta);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .login-btn {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .login-btn:hover {
+            color: var(--terracotta);
+        }
+
+        .signup-btn {
+            background: var(--terracotta);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .signup-btn:hover {
+            background: var(--terracotta-light);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--beige-light) 0%, var(--beige) 100%);
+            margin-bottom: 3rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="%23D2691E" opacity="0.1"/><circle cx="80" cy="40" r="1" fill="%23D2691E" opacity="0.1"/><circle cx="40" cy="80" r="1" fill="%23D2691E" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            color: var(--deep-blue);
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 2px solid #e5e5e5;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--terracotta);
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+        }
+
+        .specialty-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .specialty-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--terracotta);
+            background: transparent;
+            color: var(--terracotta);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .specialty-btn:hover, .specialty-btn.active {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Karigars Grid */
+        .karigars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .karigar-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .karigar-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .karigar-header {
+            height: 200px;
+            background: linear-gradient(45deg, var(--terracotta), var(--terracotta-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .verified-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #16a34a;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .karigar-info {
+            padding: 2rem;
+        }
+
+        .karigar-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .karigar-specialty {
+            background: var(--beige);
+            color: var(--terracotta);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .karigar-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+        }
+
+        .detail-icon {
+            font-size: 1rem;
+        }
+
+        .karigar-description {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .karigar-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: var(--deep-blue);
+            font-size: 1.1rem;
+        }
+
+        .stat-label-small {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .karigar-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--terracotta-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--deep-blue);
+            border: 2px solid var(--deep-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--deep-blue);
+            color: white;
+        }
+
+        /* Join as Karigar Section */
+        .join-section {
+            background: var(--deep-blue);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .join-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .join-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .join-btn {
+            background: var(--terracotta);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .join-btn:hover {
+            background: var(--terracotta-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(210, 105, 30, 0.3);
+        }
+
+        /* AI Chatbot */
+        .ai-chatbot {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .chatbot-button {
+            width: 60px;
+            height: 60px;
+            background: var(--terracotta);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(210, 105, 30, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(210, 105, 30, 0.4);
+        }
+
+        .chatbot-label {
+            position: absolute;
+            right: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .chatbot-button:hover + .chatbot-label {
+            opacity: 1;
+        }
+
+        .chatbot-window {
+            display: none;
+            position: fixed;
+            bottom: 4rem;
+            right: 2rem;
+            width: 300px;
+            height: 400px;
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            z-index: 1001;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: var(--terracotta);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .chatbot-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: var(--light-gray);
+        }
+
+        .chatbot-message {
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .bot-message {
+            background: var(--beige);
+            color: var(--dark);
+        }
+
+        .user-message {
+            background: var(--terracotta-light);
+            color: var(--white);
+            text-align: right;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 0.5rem;
+            background: var(--white);
+            border-top: 1px solid var(--gray);
+        }
+
+        .chatbot-input input {
+            flex-grow: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--gray);
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+
+        .chatbot-input button {
+            padding: 0.5rem 1rem;
+            background: var(--terracotta);
+            color: var(--white);
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .chatbot-input button:hover {
+            background: var(--terracotta-light);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .auth-buttons {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: auto;
+                max-width: none;
+            }
+
+            .specialty-filters {
+                justify-content: center;
+            }
+
+            .karigars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .karigar-actions {
+                flex-direction: column;
+            }
+
+            .join-section h2 {
+                font-size: 2rem;
+            }
+
+            .chatbot-label {
+                display: none;
+            }
+
+            .chatbot-window {
+                width: 90%;
+                right: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="https://i.postimg.cc/90pfB7LS/Untitled-design-3.png" alt="KarigarKart Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="karigars.html" class="active">Meet Karigars</a></li>
+                <li><a href="schemes.html">Govt Schemes</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="login-btn">👤 Login</a>
+                <a href="signup.html" class="signup-btn">Sign Up</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-header-content">
+                <h1>Meet Our Master Karigars</h1>
+                <p>Discover the skilled artisans preserving India's rich heritage through their exceptional craftsmanship</p>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search artisans by name or location...">
+                </div>
+                <div class="specialty-filters">
+                    <button class="specialty-btn active" data-specialty="all">All Crafts</button>
+                    <button class="specialty-btn" data-specialty="pottery">Pottery</button>
+                    <button class="specialty-btn" data-specialty="textiles">Textiles</button>
+                    <button class="specialty-btn" data-specialty="metalcraft">Metal Craft</button>
+                    <button class="specialty-btn" data-specialty="woodwork">Wood Work</button>
+                    <button class="specialty-btn" data-specialty="jewelry">Jewelry</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Master Artisans</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Traditional Crafts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📍</div>
+                <div class="stat-number">15+</div>
+                <div class="stat-label">States Covered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-number">4.8</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+        </div>
+
+        <!-- Karigars Grid -->
+        <div id="karigarsContainer" class="karigars-grid">
+            <!-- Karigar cards will be dynamically generated -->
+        </div>
+
+        <!-- Join as Karigar Section -->
+        <div class="join-section">
+            <h2>Are You a Skilled Artisan?</h2>
+            <p>Join our community of master craftspeople and showcase your talent to the world. Earn fair wages and preserve traditional arts.</p>
+            <a href="signup.html" class="join-btn">Join as Karigar</a>
+        </div>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div class="ai-chatbot">
+        <button class="chatbot-button">🤖</button>
+        <div class="chatbot-label">Karigar Sathi</div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">Karigar Sathi</div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-message bot-message">Namaste! I am Karigar Sathi, your AI assistant. How can I help you today?</div>
+                <div class="chatbot-message bot-message">Choose an option or type your message:</div>
+                <div class="chatbot-message bot-message" style="cursor: pointer;" onclick="handleChatOption('meet')">👨‍🎨 Meet Artisans</div>
+                <div class="chatbot-message bot-message" style="cursor: pointer;" onclick="handleChatOption('shop')">🛒 Explore Products</div>
+                <div class="chatbot-message bot-message" style="cursor: pointer;" onclick="handleChatOption('ask')">❓ Ask a Question</div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample karigar data
+        const karigars = [
+            {
+                id: 1,
+                name: 'Ramesh Kumar',
+                specialty: 'pottery',
+                specialtyName: 'Pottery & Ceramics',
+                experience: 25,
+                location: 'Khurja, Uttar Pradesh',
+                emoji: '👨‍🎨',
+                verified: true,
+                rating: 4.9,
+                products: 45,
+                orders: 1250,
+                description: 'Master potter specializing in traditional blue pottery techniques passed down through generations. Expert in ceramic glazing and intricate hand-painting.',
+                joinedYear: 2020
+            },
+            {
+                id: 2,
+                name: 'Meera Devi',
+                specialty: 'textiles',
+                specialtyName: 'Textile & Weaving',
+                experience: 20,
+                location: 'Varanasi, Uttar Pradesh',
+                emoji: '👩‍🎨',
+                verified: true,
+                rating: 4.8,
+                products: 38,
+                orders: 890,
+                description: 'Expert weaver of Banarasi silk sarees with intricate gold and silver thread work. Preserving the ancient art of handloom weaving.',
+                joinedYear: 2019
+            },
+            {
+                id: 3,
+                name: 'Arjun Singh',
+                specialty: 'metalcraft',
+                specialtyName: 'Metal Craft',
+                experience: 18,
+                location: 'Moradabad, Uttar Pradesh',
+                emoji: '🧑‍🎨',
+                verified: true,
+                rating: 4.7,
+                products: 29,
+                orders: 675,
+                description: 'Skilled metalworker creating intricate brass and copper artifacts. Specializes in traditional engraving and embossing techniques.',
+                joinedYear: 2021
+            },
+            {
+                id: 4,
+                name: 'Lakshmi Prasad',
+                specialty: 'woodwork',
+                specialtyName: 'Wood Carving',
+                experience: 30,
+                location: 'Saharanpur, Uttar Pradesh',
+                emoji: '👨‍🎨',
+                verified: true,
+                rating: 4.9,
+                products: 22,
+                orders: 456,
+                description: 'Traditional woodcarver with ancestral techniques. Creates beautiful sculptures and decorative items from premium wood.',
+                joinedYear: 2018
+            },
+            {
+                id: 5,
+                name: 'Kavita Sharma',
+                specialty: 'jewelry',
+                specialtyName: 'Traditional Jewelry',
+                experience: 15,
+                location: 'Jaipur, Rajasthan',
+                emoji: '👩‍🎨',
+                verified: true,
+                rating: 4.8,
+                products: 67,
+                orders: 1100,
+                description: 'Expert jewelry maker specializing in Kundan and Meenakari work. Creates stunning traditional and contemporary pieces.',
+                joinedYear: 2020
+            },
+            {
+                id: 6,
+                name: 'Gopal Das',
+                specialty: 'pottery',
+                specialtyName: 'Clay Work',
+                experience: 22,
+                location: 'Khurja, Uttar Pradesh',
+                emoji: '👨‍🎨',
+                verified: true,
+                rating: 4.6,
+                products: 34,
+                orders: 789,
+                description: 'Skilled clay artist creating beautiful diyas, pots, and decorative items. Expert in traditional firing techniques.',
+                joinedYear: 2019
+            },
+            {
+                id: 7,
+                name: 'Sita Devi',
+                specialty: 'textiles',
+                specialtyName: 'Madhubani Art',
+                experience: 28,
+                location: 'Madhubani, Bihar',
+                emoji: '👩‍🎨',
+                verified: true,
+                rating: 4.9,
+                products: 41,
+                orders: 623,
+                description: 'Master of Madhubani painting, creating vibrant folk art on fabric and paper. Preserving ancient Bihar art traditions.',
+                joinedYear: 2018
+            },
+            {
+                id: 8,
+                name: 'Mohan Lal',
+                specialty: 'metalcraft',
+                specialtyName: 'Brass Sculpture',
+                experience: 35,
+                location: 'Moradabad, Uttar Pradesh',
+                emoji: '👨‍🎨',
+                verified: true,
+                rating: 4.9,
+                products: 19,
+                orders: 345,
+                description: 'Veteran brass sculptor creating religious and decorative artifacts. Master of lost-wax casting technique.',
+                joinedYear: 2017
+            },
+            {
+                id: 9,
+                name: 'Sunita Devi',
+                specialty: 'jewelry',
+                specialtyName: 'Silver Jewelry',
+                experience: 12,
+                location: 'Jaipur, Rajasthan',
+                emoji: '👩‍🎨',
+                verified: true,
+                rating: 4.7,
+                products: 52,
+                orders: 934,
+                description: 'Young talented silversmith creating contemporary designs with traditional techniques. Specializes in oxidized silver jewelry.',
+                joinedYear: 2021
+            },
+            {
+                id: 10,
+                name: 'Suresh Babu',
+                specialty: 'woodwork',
+                specialtyName: 'Sandalwood Carving',
+                experience: 26,
+                location: 'Mysore, Karnataka',
+                emoji: '👨‍🎨',
+                verified: true,
+                rating: 4.8,
+                products: 16,
+                orders: 278,
+                description: 'Expert sandalwood carver creating intricate sculptures and decorative boxes. Preserving South Indian carving traditions.',
+                joinedYear: 2019
+            }
+        ];
+
+        let filteredKarigars = [...karigars];
+        let currentSpecialty = 'all';
+        let searchTerm = '';
+
+        // DOM Elements
+        const karigarsContainer = document.getElementById('karigarsContainer');
+        const searchInput = document.getElementById('searchInput');
+        const specialtyButtons = document.querySelectorAll('.specialty-btn');
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        // Initialize
+        renderKarigars();
+
+        // Event Listeners
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value.toLowerCase();
+            filterKarigars();
+        });
+
+        specialtyButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                specialtyButtons.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentSpecialty = e.target.dataset.specialty;
+                filterKarigars();
+            });
+        });
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Filter karigars
+        function filterKarigars() {
+            filteredKarigars = karigars.filter(karigar => {
+                const matchesSpecialty = currentSpecialty === 'all' || karigar.specialty === currentSpecialty;
+                const matchesSearch = karigar.name.toLowerCase().includes(searchTerm) ||
+                                    karigar.location.toLowerCase().includes(searchTerm) ||
+                                    karigar.specialtyName.toLowerCase().includes(searchTerm);
+                
+                return matchesSpecialty && matchesSearch;
+            });
+            
+            renderKarigars();
+        }
+
+        // Render karigars
+        function renderKarigars() {
+            karigarsContainer.innerHTML = filteredKarigars.map(karigar => {
+                const stars = '★'.repeat(Math.floor(karigar.rating));
+                
+                return `
+                    <div class="karigar-card">
+                        <div class="karigar-header">
+                            ${karigar.emoji}
+                            ${karigar.verified ? '<div class="verified-badge">✓ Verified</div>' : ''}
+                        </div>
+                        <div class="karigar-info">
+                            <h3 class="karigar-name">${karigar.name}</h3>
+                            <div class="karigar-specialty">${karigar.specialtyName}</div>
+                            
+                            <div class="karigar-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">📍</span>
+                                    <span>${karigar.location}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">🎯</span>
+                                    <span>${karigar.experience}+ years experience</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">⭐</span>
+                                    <span>${stars} ${karigar.rating} rating</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">📅</span>
+                                    <span>Member since ${karigar.joinedYear}</span>
+                                </div>
+                            </div>
+                            
+                            <p class="karigar-description">${karigar.description}</p>
+                            
+                            <div class="karigar-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">${karigar.products}</div>
+                                    <div class="stat-label-small">Products</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">${karigar.orders}</div>
+                                    <div class="stat-label-small">Orders</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">${karigar.rating}</div>
+                                    <div class="stat-label-small">Rating</div>
+                                </div>
+                            </div>
+                            
+                            <div class="karigar-actions">
+                                <button class="btn btn-primary" onclick="viewProfile(${karigar.id})">View Profile</button>
+                                <button class="btn btn-secondary" onclick="viewProducts(${karigar.id})">View Products</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Action functions
+        function viewProfile(id) {
+            const karigar = karigars.find(k => k.id === id);
+            alert(`Viewing profile of ${karigar.name}\n\nSpecialty: ${karigar.specialtyName}\nLocation: ${karigar.location}\nExperience: ${karigar.experience} years\n\n${karigar.description}`);
+        }
+
+        function viewProducts(id) {
+            const karigar = karigars.find(k => k.id === id);
+            alert(`Viewing products by ${karigar.name}\n\nThis would redirect to shop page filtered by this artisan's products.`);
+        }
+
+        // Chatbot functionality
+        const chatbotButton = document.querySelector('.chatbot-button');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+
+        chatbotButton.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+        });
+
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('chatbot-message');
+            messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+            messageDiv.textContent = message;
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function handleChatOption(option) {
+            switch (option) {
+                case 'meet':
+                    addMessage('You’re already on the Meet Karigars page! Browse our artisans.');
+                    break;
+                case 'shop':
+                    addMessage('Redirecting you to the Shop page...');
+                    window.location.href = 'shop.html';
+                    break;
+                case 'ask':
+                    addMessage('Sure, please type your question below!');
+                    break;
+            }
+        }
+
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                chatbotInput.value = '';
+
+                setTimeout(() => {
+                    let response = 'Thank you for your message! I’m a basic bot right now, but I’ll try to help. What did you ask?';
+                    if (message.toLowerCase().includes('artisan')) {
+                        response = 'You’re on the Meet Karigars page! Check out our artisans below.';
+                    } else if (message.toLowerCase().includes('product')) {
+                        response = 'Redirecting you to the Shop page...';
+                        setTimeout(() => window.location.href = 'shop.html', 1000);
+                    } else if (message.toLowerCase().includes('help')) {
+                        response = 'For more support, visit our Contact page. Redirecting...';
+                        setTimeout(() => window.location.href = 'contact.html', 1000);
+                    }
+                    addMessage(response);
+                }, 500);
+            }
+        }
+
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
